@@ -1,0 +1,31 @@
+
+
+okej me pelqen tani dua ta bej 100% funksionale po ta coj projektin qe kemi bere me heret nese te duhet t ekopjosh ndonje kod ndonje gje dhe ma bej 100% funksionale me login me wizard setup me continue demo etj etj gjitha por qe ti permbahemi ketij html qe ke ber ti mos harro dua qe te jete 100% funksionale 
+
+Projekti juaj ka një FastAPI backend të plotë (main.py) me:
+
+Auth sistem (login, token, must_change password, audit log)
+Wizard setup (verify vulnbox+gameserver, complete)
+Config/Secrets management (vulnbox IP, team token, tulip URL, claude API key etj)
+Vulnbox SSH, backup, watchdog, firewall, SLA monitor
+Tulip, LDF Farm, PCAP tools
+AI Exploits (Claude + Ollama)
+
+Çfarë do behet:
+Marr HTML-in tonë (ctf-panel-v2.html) dhe e bëj 100% funksional duke i lidhur me backend-in:
+
+Login page → POST /api/auth/login → token ruhet në localStorage
+Force change password nëse must_change: true → POST /api/auth/change_password
+Wizard setup (4 hapa: vulnbox creds → gameserver → verify → done) → /api/wizard/verify + /api/wizard/complete
+"Continue Demo" buton që skip-on wizard për testim pa backend
+Dashboard → live pull nga /api/vulnbox/status, /api/tools/status, /api/flags/log
+Tulip/LDF → iframe embed me URL nga config
+Patch-AI → pull services nga vulnbox reale, buton PATCH dërgon SSH command
+Exploit-AI → POST /api/ai-exploits/{slot}/run (Claude/Ollama), send → LDF Farm
+Backup → POST /api/vulnbox/backup
+Discovery → POST /api/tools/discovery
+SSH → POST /api/vulnbox/ssh
+Users → /api/auth/users CRUD
+Audit Log → /api/logs/audit
+Settings → /api/config + /api/secrets + /api/ai-exploits/config
+WebSocket /ws për live alerts (SLA drops, flag updates)
